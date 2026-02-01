@@ -1,0 +1,38 @@
+function dfs(img, x, y, oldColor, newColor) {
+    if (x < 0 || x >= img.length || y < 0 || y >= img[0].length ||
+        img[x][y] !== oldColor) {
+        return;
+    }
+    img[x][y] = newColor;
+
+    // Recursively visit all 4 connected neighbors
+    dfs(img, x + 1, y, oldColor, newColor);
+    dfs(img, x - 1, y, oldColor, newColor);
+    dfs(img, x, y + 1, oldColor, newColor);
+    dfs(img, x, y - 1, oldColor, newColor);
+}
+
+function floodFill(img, sr, sc, newColor) {
+
+    if (img[sr][sc] === newColor) {
+        return img;
+    }
+    let oldColor = img[sr][sc];
+    dfs(img, sr, sc, oldColor, newColor);
+
+    return img;
+}
+let img = [
+    [1, 1, 1, 0],
+    [0, 1, 1, 1],
+    [1, 0, 1, 1]
+];
+
+let sr = 1, sc = 2;
+let newColor = 2;
+
+let result = floodFill(img, sr, sc, newColor);
+
+for (let row of result) {
+    console.log(row.join(" "));
+}
